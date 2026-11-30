@@ -1,2 +1,76 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+income_1 = 0
+expenses = {}
+total_expense = 0
+
+while True:
+    try:
+        # HOME PAGE !!
+        print("\nWelcome")
+        print("Budget-The Bachat Program")
+        print("Choose from one of these options:")
+        print("1. Add income")
+        print("2. Add Expense")
+        print("3. View summary")
+        print("4. Budget Analyzer")
+        print("5. Exit")
+
+        option_1 = int(input("Enter the option which you select: "))
+
+        if option_1 == 1:
+            print("So you want to add income")
+            income_1 = int(input("Enter your income: "))
+            print("Income added successfully")
+
+        elif option_1 == 2:
+            print("So Expenses!")
+            expense_1 = int(input("Add your expense: "))
+            category_expense = input("And the expense is for: ")
+
+            expenses[category_expense] = expense_1
+            total_expense += expense_1
+
+            print("\nExpenses Recorded:")
+            for category, amount in expenses.items():
+                print(f"{category} : {amount}")
+
+            print(f"Hence you have added {expense_1} for {category_expense}")
+
+        elif option_1 == 3:
+            print("\n----- SUMMARY -----")
+            print(f"Total Income = {income_1}")
+            print(f"Total Expense = {total_expense}")
+            print(f"Remaining Balance = {income_1 - total_expense}")
+
+        elif option_1 == 4:
+            if income_1 == 0:
+                print("Please add income first.")
+            else:
+                food_1 = income_1 * 0.20
+                transport_1 = income_1 * 0.15
+                study_1 = income_1 * 0.15
+                savings_1 = income_1 * 0.20
+                emergency_1 = income_1 * 0.10
+                personal_1 = income_1 * 0.10
+                misc_1 = income_1 * 0.05
+
+                print("\nAs to analyze the budget")
+                print("We will divide the income into:")
+                print(f"Food (20%) = {food_1}")
+                print(f"Transport (15%) = {transport_1}")
+                print(f"Education (15%) = {study_1}")
+                print(f"Savings (20%) = {savings_1}")
+                print(f"Emergency Fund (10%) = {emergency_1}")
+                print(f"Personal Expenses (10%) = {personal_1}")
+                print(f"Miscellaneous (5%) = {misc_1}")
+
+        elif option_1 == 5:
+            print("All done for the day")
+            break
+
+        else:
+            print("Invalid Option. Please select between 1 and 5.")
+
+    except:
+        print("Sorry wrong input please try again")
